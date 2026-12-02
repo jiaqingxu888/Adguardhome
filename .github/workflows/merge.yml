@@ -29,7 +29,6 @@ jobs:
       - name: Compile merged rule list
         run: hostlist-compiler -c hostlist-config.json -o merged-rules.txt
 
-      # 👇 修改了这里：先 git add，再用 --staged 检测暂存区的变化
       - name: Check for changes
         id: git_diff
         run: |
@@ -48,16 +47,26 @@ jobs:
           git commit -m "Auto-update merged rules $(date +'%Y-%m-%d')"
           git push origin main
 
+      # 👇 新增这一步：在 Shell 中执行日期命令，并把结果输出给下一步使用
+      - name: Generate Release Info
+        if: steps.git_diff.outputs.changed == 'true'
+        id: release_info
+        run: |
+          echo "tag=release-$(date +%Y%m%d-%H%M)" >> $GITHUB_OUTPUT
+          echo "title=规则合并更新 - $(date +'%Y-%m-%d %H:%M')" >> $GITHUB_OUTPUT
+          echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> $GITHUB_OUTPUT
+
       - name: Create Release
         if: steps.git_diff.outputs.changed == 'true'
         uses: softprops/action-gh-release@v1
         with:
-          tag_name: release-$(date +%Y%m%d-%H%M)
-          name: 规则合并更新 - $(date +'%Y-%m-%d %H:%M')
+          # 👇 使用上一步算好的变量，避免解析错误
+          tag_name: ${{ steps.release_info.outputs.tag }}
+          name: ${{ steps.release_info.outputs.title }}
           body: |
             ## 🚀 规则库自动合并更新
             
-            **合并更新时间**：$(date +'%Y-%m-%d %H:%M:%S') (北京时间)
+            **合并更新时间**：${{ steps.release_info.outputs.time }} (北京时间)
             
             本次更新已自动从上游拉取最新规则，并完成去重和转换处理。
             
