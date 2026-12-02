@@ -3,7 +3,7 @@
 ! Description: 自动合并去重后的 AdGuard Home 规则库
 ! Homepage: https://github.com/jiaqingxu888/Adguardhome
 ! License: MIT
-! Last modified: 2026-12-02T04:21:10.860Z
+! Last modified: 2026-12-02T04:45:57.563Z
 !
 ! Compiled by @adguard/hostlist-compiler v3.0.0
 !
@@ -1832,7 +1832,6 @@ vkcdnservice.appspot.com^
 ||a.copperx.io^
 ||analytics.inlaut.de^
 ||analytics.mightybench.com^
-||app.heartbeat.chat^
 ||b.csquaregrc.com^
 ||b.dora.work^
 ||chat.asset-recoovery.com^
@@ -13741,15 +13740,21 @@ dlsdk.appsflyer.com^
 ||9ig2gv5n8vr2r1qgz8.rest^
 ||9pltwnhrrcp5ixu.rest^
 ||abqghnrv.com^
+||adclkzduthofm.website^
 ||albinovisory.com^
+||arenouskaraism.com^
+||atuouztwjixrx.online^
+||auriterebuy.click^
 ||b2342k1fyeo9wq8o2tvqkrc.rest^
 ||b69bmb4lbkcmgn5wtjl.rest^
 ||balijaintube.cfd^
 ||bellontymbalsilvae.cfd^
+||blambidenstours.cfd^
 ||bouncykayak.com^
 ||carryedcussos.rest^
 ||ccjovpaykphsy.space^
 ||ci6e45w3ufnmuhjyxigh.cfd^
+||cockilyunwhite.com^
 ||coreoozy.click^
 ||crusetsacker.com^
 ||daleelerah.info
@@ -13764,38 +13769,56 @@ dlsdk.appsflyer.com^
 ||get-me-wow.
 ||h1jphpfvn77fvttt2lte3zh65tym7erp6rv.rest^
 ||h22v6zfjmm8vo8zf6.rest^
+||hohlqhbpryedw.space^
 ||hurklefiddly.com^
 ||hxblqlkaszrwj.site^
+||hyracidstaid.com^
 ||imhtueyxgdrlq.website^
+||iowkofabrozrt.website^
 ||ipgawimeursbd.online^
 ||iqbri9mmqktrtyug4nyh61gcx7ch9e6ogrrp57f.rest^
 ||jellingconfute.com^
 ||jurbufaxkdttt.space^
+||jyrsodzdvjhtv.space^
 ||ki6jknr1zj4z2b7fhvx2.rest^
 ||koalaaspen.com^
 ||l1iluyj3jmvo1ul9mr.rest^
+||limiestsewseaghan.cfd^
+||lmcbnsqgxetth.online^
 ||lunqzh6czeyzr12v619l7.rest^
 ||lylgxmokaxigd.website^
 ||marramrurupleis.cyou^
 ||mb8hl6rwl648xg5.rest^
 ||mjucj37g2f298h22mg7n9tx9vc.rest^
 ||mltfmxbrwjhxy.online^
+||mlwifuhjhpnpm.space^
+||mountainousjunior.pro^
 ||nf4t7vpl7uo6f4.rest^
 ||nfaqzvmnojnbr.website^
 ||nk527izjh9h3fr6.rest^
 ||nkj4ou26epqokr7h57fjg.rest^
 ||o18qe39xj1xqb6.rest^
+||o6v2tjn23z3zre7c362ktm.rest^
+||ohikglcbio.com^
 ||onlbj963woqc15t.rest^
+||orcdzocbwcklo.online^
+||osvlblnxktccy.site^
 ||ouxwunbncunyap.com^
+||pduerkul.com^
 ||phagwytaso.in^
 ||pianicnecked.click^
 ||pmimtkrxdnbrq.site^
 ||pmmvjk2bo8un1o96n4twki.rest^
+||psgsnedzctlsk.online^
 ||pufww6ky2hn1lgzizrrerhzzyrpp56m2.rest^
 ||pzhmiofpasims.site^
+||quzidmjcoawar.site^
+||rguuitiaawldz.website^
 ||rkeucxidknijn.site^
 ||rqpxdrkmwqjdl.space^
+||ruljbhgquykcw.online^
 ||rywepzqyadaog.space^
+||slothaster.com^
 ||tackifyexhorttinne.cfd^
 ||tempting-blue.pro^
 ||thankersoras.cfd^
@@ -13805,13 +13828,17 @@ dlsdk.appsflyer.com^
 ||tu6votbto55w4z59m.rest^
 ||twiscarpintaslangue.cyou^
 ||u5w16p8u1u5uz9plo9qz9wi28o7e5eik.rest^
+||udmyoashbkmac.space^
 ||uilxp9tij22y7e.rest^
+||uqdegkqonosal.online^
 ||vby357tugebu66y3h.rest^
 ||vi1nvehbhy95hiv3fb.rest^
 ||vm81t8o88ubjq9fp4mgnt6n8n7e9hqux4e.rest^
 ||vvhovzmfprtxv.space^
+||warrenswhet.cyou^
 ||wsgxkdyvmeyct.online^
 ||x8r1f4g8jw69k1.rest^
+||xhmbskbhvhcaf.website^
 ||xrfm1oenzrrf5bknnpl.rest^
 ||xztu45il6ccxejlyi.rest^
 ||y6j7lxz72182jo.rest^
@@ -13819,10 +13846,12 @@ dlsdk.appsflyer.com^
 ||ynp76614fv3nj6i.rest^
 ||yrff9i7yubo5v9mkob51hjwvuhk.rest^
 ||ytwmzf8pxncoiku83q1pz6.rest^
+||yuippy9qfii1e8.cfd^
 ||zuhqjcgrcacuk.website^
 ||zz9gr95v18yplg13.rest^
 ||byethost41.net^
 ||alimama.com^
+||floxis.tech^
 /(https?:\/\/)213\.32\.115\..{100,}/
 /(https?:\/\/)217\.182\.11\..{100,}/
 /(https?:\/\/)51\.195\.31\..{100,}/
