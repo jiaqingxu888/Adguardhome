@@ -1,34 +1,75 @@
+# ============================================================
+# 工作流名称：合并并去重 AdGuard 规则
+# 功能：定时从各个上游拉取规则，自动去重、合并，并推送到仓库
+# ============================================================
 name: Merge & Deduplicate AdGuard Rules
 
+# ============================================================
+# 触发条件
+# ============================================================
 on:
+  # 定时触发：每天 UTC 04:00（北京时间 12:00）自动运行一次
   schedule:
     - cron: '0 4 * * *'
-  workflow_dispatch:
+  # 手动触发：允许在 GitHub 网页端点击 Run workflow 按钮立即执行
+  workflow_dispatch: 
 
+# ============================================================
+# 权限声明
+# ============================================================
+# 必须授予工作流对仓库内容的写权限（contents: write），
+# 否则最后一步 git push 会因为没有权限而报错失败。
 permissions:
   contents: write
 
+# ============================================================
+# 任务定义
+# ============================================================
 jobs:
   build:
+    # 指定运行环境为最新版的 Ubuntu 系统
     runs-on: ubuntu-latest
+    
+    # 超时限制：防止因为上游某个源链接失效或响应极慢，导致任务挂起卡死。
+    # 设定为 15 分钟，超过这个时间如果还没跑完，任务会自动强制终止。
+    timeout-minutes: 15
+    
+    # 环境变量：设置时区为上海（北京时间），确保脚本里获取的时间准确
     env:
       TZ: 'Asia/Shanghai'
 
+    # ========================================================
+    # 执行步骤列表
+    # ========================================================
     steps:
+      # 步骤 1：拉取仓库代码
+      # 使用官方 action 将你的 GitHub 仓库克隆到运行环境中。
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 步骤 2：配置 Node.js 环境
+      # Hostlist Compiler 是一个基于 Node.js 的工具，需要安装 Node 环境。
+      # 这里指定使用 Node.js 22 版本。
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
+      # 步骤 3：安装 Hostlist Compiler
+      # 使用 npm 全局安装 AdGuard 官方的规则合并工具。
       - name: Install Hostlist Compiler
         run: npm i -g @adguard/hostlist-compiler
 
+      # 步骤 4：编译并合并规则
+      # -c 指定配置文件为 hostlist-config.json
+      # -o 指定输出的合并文件名为 merged-rules.txt
       - name: Compile merged rule list
         run: hostlist-compiler -c hostlist-config.json -o merged-rules.txt
 
+      # 步骤 5：检查文件是否有变化
+      # 为了防止每天无意义地产生提交记录，需要先判断合并后的文件是否有更新。
+      # 先 git add 把新生成的文件加入暂存区，然后用 git diff --staged 检查暂存区。
+      # 如果有变化，向 GitHub 输出环境变量 changed=true；没变化则输出 false。
       - name: Check for changes
         id: git_diff
         run: |
@@ -39,6 +80,9 @@ jobs:
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
 
+      # 步骤 6：提交并推送代码
+      # 只有在步骤 5 确认有变化（changed == 'true'）时，才会执行此步骤。
+      # 配置 GitHub Actions 专属机器人账号，提交并 push 到仓库的 main 分支。
       - name: Commit and push if changed
         if: steps.git_diff.outputs.changed == 'true'
         run: |
@@ -47,7 +91,9 @@ jobs:
           git commit -m "Auto-update merged rules $(date +'%Y-%m-%d')"
           git push origin main
 
-      # 👇 新增这一步：在 Shell 中执行日期命令，并把结果输出给下一步使用
+      # 步骤 7：生成发布版本信息
+      # 由于 Action 无法直接解析 shell 命令（会报 422 错误），需要先通过 echo 命令
+      # 将时间动态计算出来，并写入 GITHUB_OUTPUT 变量中供下一步使用。
       - name: Generate Release Info
         if: steps.git_diff.outputs.changed == 'true'
         id: release_info
@@ -56,13 +102,18 @@ jobs:
           echo "title=规则合并更新 - $(date +'%Y-%m-%d %H:%M')" >> $GITHUB_OUTPUT
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> $GITHUB_OUTPUT
 
+      # 步骤 8：创建自动发布（Release）
+      # 使用 softprops/action-gh-release 自动生成一个 Release 页面。
       - name: Create Release
         if: steps.git_diff.outputs.changed == 'true'
         uses: softprops/action-gh-release@v1
         with:
-          # 👇 使用上一步算好的变量，避免解析错误
+          # 引用步骤 7 生成的动态标签名和标题
           tag_name: ${{ steps.release_info.outputs.tag }}
           name: ${{ steps.release_info.outputs.title }}
+          # 附带文件：将生成的规则文件作为附件上传到 Release 中，消除系统警告
+          files: merged-rules.txt
+          # 发布说明：支持 Markdown 语法
           body: |
             ## 🚀 规则库自动合并更新
             
