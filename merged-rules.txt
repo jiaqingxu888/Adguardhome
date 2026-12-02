@@ -3,7 +3,7 @@
 ! Description: 自动合并去重后的 AdGuard Home 规则库
 ! Homepage: https://github.com/jiaqingxu888/Adguardhome
 ! License: MIT
-! Last modified: 2026-12-02T04:13:21.988Z
+! Last modified: 2026-12-02T04:21:10.860Z
 !
 ! Compiled by @adguard/hostlist-compiler v3.0.0
 !
