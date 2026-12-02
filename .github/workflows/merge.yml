@@ -1,0 +1,49 @@
+name: Merge & Deduplicate AdGuard Rules
+
+on:
+  # ── 定时触发：每天 UTC 04:00（北京时间 12:00）自动跑一次 ──
+  schedule:
+    - cron: '0 4 * * *'
+
+  # ── 手动触发：方便调试或立即更新 ──
+  workflow_dispatch:
+
+# 授予工作流向仓库推送文件的权限
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 拉取仓库代码
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. 安装 Node.js（Hostlist Compiler 需要 Node 22+）
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # 3. 全局安装 Hostlist Compiler
+      - name: Install Hostlist Compiler
+        run: npm i -g @adguard/hostlist-compiler
+
+      # 4. 运行编译：读取 hostlist-config.json，输出 merged-rules.txt
+      - name: Compile merged rule list
+        run: hostlist-compiler -c hostlist-config.json -o merged-rules.txt
+
+      # 5. 提交并推送回仓库
+      - name: Commit and push if changed
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "actions@github.com"
+          git add merged-rules.txt
+          if git diff --cached --quiet; then
+            echo "规则无变化，跳过推送。"
+          else
+            git commit -m "Auto-update merged rules $(date +'%Y-%m-%d')"
+            git push origin main
+          fi
