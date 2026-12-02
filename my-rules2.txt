@@ -1,0 +1,284 @@
+! ============================================================
+! ===== [01] 国内大厂 APP 私有 DNS / HTTPDNS 拦截 =====
+! 说明：已强制加上 $important 防止被公共库的白名单覆盖。
+! 若遇某 APP 加载缓慢或断网，请把对应域名用 @@||domain^$important 加入[03]白名单区。
+! ============================================================
+
+! --- 手机厂商私有通道 ---
+! 小米 / MIUI
+||httpdns.browser.miui.com^$important
+||httpdns.push.miui.com^$important
+! 华为 / 荣耀 (Huawei Cloud / DBank)
+||httpdns.huaweicloud.com^$important
+||httpdns.platform.dbankcloud.com^$important
+||httpdns.platform.dbankcloud.cn^$important
+||httpdns-browser.platform.dbankcloud.cn^$important
+||httpdns.platform-dbankcloud-com-drcn.wec.dbankedge.cn^$important
+! OPPO / realme (HeyTap 云服务)
+||httpdns.ocloud.oppomobile.com^$important
+||httpdns.ocloud.heytapmobi.com^$important
+||httpdns.push.oppomobile.com^$important
+||httpdns.push.heytapmobi.com^$important
+
+! --- 互联网大厂私有通道 ---
+! 腾讯系
+||dns.weixin.qq.com^$important
+||dns.weixin.qq.com.cn^$important
+||udns.weixin.qq.com^$important
+||dns.wechat.com^$important
+||usdns.wechat.com^$important
+||httpdns.kg.qq.com^$important
+||httpdns.danuoyi.tbcache.com^$important
+! 阿里系
+||httpdns-api.aliyuncs.com^$important
+||httpdns-sc.aliyuncs.com^$important
+||httpdns.alicdn.com^$important
+! 字节跳动
+||httpdns.volcengineapi.com^$important
+! 百度
+||httpdns.baidu.com^$important
+||httpdns.baidubce.com^$important
+||httpsdns.baidu.com^$important
+||httpdns.n.shifen.com^$important
+! 网易
+||httpdns.music.163.com^$important
+||httpdns.n.netease.com^$important
+||httpdns-sdk.n.netease.com^$important
+||lofter.httpdns.c.163.com^$important
+||music.httpdns.c.163.com^$important
+! 美团
+||httpdns.meituan.com^$important
+||httpdnsvip.meituan.com^$important
+||httpdnsmultiapi.meituan.com^$important
+! B站 / 爱奇艺 / 斗鱼 / 快手
+||httpdns.bilivideo.com^$important
+||dns.iqiyi.com^$important
+||doh.iqiyi.com^$important
+||dns.qiyipic.iqiyi.com^$important
+||doh.ptqy.gitv.tv^$important
+||dotserver.douyucdn.cn^$important
+||kuaishou.httpdns.pro^$important
+! 京东 / 微博
+||dns.jd.com^$important
+||dns.weibo.cn^$important
+
+! --- CDN / 云服务厂商 ---
+||hdns.ksyun.com^$important
+||httpdns.bcelive.com^$important
+||httpdns.c.cdnhwc2.com^$important
+||httpdns1.cc.cdnhwc5.com^$important
+||httpdns.yunxindns.com^$important
+
+! ============================================================
+! ===== [02] YY 精准核打击（仅广告与追踪） - 终局版 =====
+! ============================================================
+! --- 1. 独立广告渠道与商城 ---
+||third-party-ad.yy.com^$important
+||third-party-ad-bqt.yy.com^$important
+||clientad.yy.com^$important
+||admin.clientad.yy.com^$important
+||pc-channel-ad.yy.com^$important
+||adx-interface.yy.com^$important
+||yyad.yystatic.com^$important
+||exchangestore.yy.com^$important
+! --- 2. 大数据追踪与疯狂上报 ---
+||bigda.com^$important
+||*.bigda.com^$important
+||yybadaccess.3g.qq.com^$important
+||imobfeedback.yy.com^$important
+||api-log.yy.com^$important
+||ab.yy.com^$important
+! --- 3. 弹窗、任务、聊天框推送、AI 助手与内嵌网页 ---
+||unionyy.baizhanlive.com^$important
+||yuyin-api.baizhanlive.com^$important
+||yuyin-cache.baizhanlive.com^$important
+||ai.yy.com^$important
+||ai-community.baizhanlive.com^$important
+||ai-oss.yystatic.com^$important
+||robot.yy.com^$important
+||yy-voice-task.yy.com^$important
+||yy-voice-task-data.yy.com^$important
+||w-material.yy.com^$important
+||shareap.yy.com^$important
+||public-msg-bubble.yy.com^$important
+||channel-broadcast.yy.com^$important
+||yyannouncement.yy.com^$important
+||channel-vote.yy.com^$important
+||newreddot.yy.com^$important
+||minicard.yy.com^$important
+||webuser-hurry.yy.com^$important
+||web-template.yy.com^$important
+||unpkg.yy.com^$important
+||open.m.yy.com^$important
+||newmysettings.yy.com^$important
+||lii.yyembed.yy.com^$important
+||tab2.yyembed.yy.com^$important
+! --- 4. 小游戏与游戏卡片 ---
+||gamesz.yy.com^$important
+||stat.game.yy.com^$important
+||game-card.yy.com^$important
+||gtips.game.yy.com^$important
+||eggcenter.game.yy.com^$important
+||game-indraught.yy.com^$important
+||message-game.yy.com^$important
+||message.game.yy.com^$important
+||pcyy-smallgame-tab.yy.com^$important
+! --- 5. YY 客户端 HTTPDNS 动态解析 ---
+||httpdns.gslb.yy.com^$important
+||yyapp-httpdns.gslb.yy.com^$important
+||union-httpdns.gslb.yy.com^$important
+||yuyin-httpdns.gslb.yy.com^$important
+||httpdns-v6.gslb.yy.com^$important
+! --- 6. 活动推广、频道看板与渠道横幅 ---
+||vipweb-cdn.yy.com^$important
+||vipweb.bs2cdn.yy.com^$important
+||dl.vip.yy.com^$important
+||gate.yyembed.yy.com^$important
+||ch-honor.yy.com^$important
+||pm-honor.yy.com^$important
+||cn-honor.yy.com^$important
+||rubiks-wonderful.yy.com^$important
+||wonderful.yy.com^$important
+||hd-activity.yy.com^$important
+||activitysys.bs2cdn.yy.com^$important
+||w-fever.yy.com^$important
+||hp.yy.com^$important
+||channelboard.yy.com^$important
+! --- 7. 客户端无用组件、皮肤、交友与冗余资源 ---
+||do-dw.yy.com^$important
+||pcyy-resource.yy.com^$important
+||apipubless.yy.com^$important
+||yycom.yystatic.com^$important
+||pcyy.yy.com^$important
+||yydl.yy.com^$important
+||comdl.yy.com^$important
+||pc-nick-skins.yy.com^$important
+||yyemoji.yy.com^$important
+||zbaseyschimg.bs2dl.yy.com^$important
+||emyfs.bs2dl.yy.com^$important
+||emyfs.bs2cdn.yy.com^$important
+||screenshot-storage.yy.com^$important
+||downlogo.yy.com^$important
+||downhdlogo.yy.com^$important
+||uphdlogos.yy.com^$important
+||yyue.yy.com^$important
+||makefriends.bs2dl.yy.com^$important
+||ztworld.yy.com^$important
+||imlbs.yy.com^$important
+||imwtlbs.yy.com^$important
+||udbinfo.yy.com^$important
+||do-web.yy.com^$important
+||opencdncloud.jomodns.com^$important
+||yomi.yy.com^$important
+||ubiz.yy.com^$important
+||component-up.yy.com^$important
+||emo.yy.com^$important
+||app-kf.yy.com^$important
+||appmanager.bs2cdn.yy.com^$important
+||pc-channel-dress.yy.com^$important
+||zhuiya.yy.com^$important
+||zhuiya.bs2cdn.yy.com^$important
+||pcyy-channel-tab.yy.com^$important
+||ktv.yy.com^$important
+||yybiz.yystatic.com^$important
+
+
+! ============================================================
+! ===== [03] 白名单（高优先级，绝不能被误杀的服务） =====
+! ============================================================
+! 个推 Getui / 个推推送通道
+@@||sdk.open.talk.getui.com^$important
+@@||sdk-open-phone.getui.com^$important
+@@||c-hzgt2.getui.com^$important
+@@||sdk.open.talk.getui.net^$important
+@@||b-gtc.getui.net^$important
+@@||c-gtc.getui.net^$important
+@@||sdk.open.talk.gepush.com^$important
+@@||c-gtc.gepush.com^$important
+@@||b-gtc.gepush.com^$important
+@@||sdk.open.phone.igexin.com^$important
+! 个推 Getui 接入服务器（cm-10-xxx.getui.com）
+@@||cm-10-133.getui.com^$important
+@@||cm-10-134.getui.com^$important
+@@||cm-10-135.getui.com^$important
+@@||cm-10-136.getui.com^$important
+@@||cm-10-137.getui.com^$important
+@@||cm-10-138.getui.com^$important
+@@||cm-10-139.getui.com^$important
+@@||cm-10-170.getui.com^$important
+@@||cm-10-171.getui.com^$important
+@@||cm-10-172.getui.com^$important
+@@||cm-10-173.getui.com^$important
+@@||cm-10-174.getui.com^$important
+@@||cm-10-195.getui.com^$important
+@@||cm-10-196.getui.com^$important
+@@||cm-10-197.getui.com^$important
+@@||cm-10-198.getui.com^$important
+! 极光推送 JPush
+@@||status-ipv6.jpush.cn^$important
+@@||ce3e75d5-ipv6.jpush.cn^$important
+@@||ce3e75d5.jpush.cn^$important
+@@||config-ipv6.jpush.cn^$important
+@@||config.jpush.cn^$important
+! 哈啰安全风控 / 设备指纹上传
+@@||fingerprint-upload.hellobike.com^$important
+! 域名与阿里系验证码 (极重要)
+@@||*.xufnnas.dynv6.net^$important
+@@||g.alicdn.com^$important
+@@||upload.captcha-pro-open-b.aliyuncs.com^$important
+@@||56f0393df90c06599199ef7f5e04127f.captcha-pro-open.aliyuncs.com^$important
+@@||upload.captcha-pro-open.aliyuncs.com^$important
+@@||56f0393df90c06599199ef7f5e04127f-verify.captcha-pro-open.aliyuncs.com^$important
+@@||56f0393df90c06599199ef7f5e04127f-verify.captcha-pro-open-b.aliyuncs.com^$important
+@@||upload.captcha-open-b.aliyuncs.com^$important
+@@||upload.captcha-open.aliyuncs.com^$important
+@@||gd0da3.captcha-open-b.aliyuncs.com^$important
+@@||cloudauth-device-dualstack.cn-shanghai.aliyuncs.com^$important
+@@||gd0da3-verify.captcha-open.aliyuncs.com^$important
+@@||api-cn.store.heytapmobi.com^
+@@||aitool-cuiocr-cn.heytapmobi.com^$important
+@@||u.bot.heytapmobi.com^$important
+@@||metrics-drcn.dt.hihonorcloud.com^$important
+@@||metrics-basecloud-drcn.dt.hihonorcloud.com^$important
+@@||31.99.216.58.in-addr.arpa^$important
+@@||44.49.101.180.in-addr.arpa^$important
+@@||input.shouji.sogou.com^
+@@||console.sunlogin.oray.com^$important
+@@||16ck57.captcha-open-b.aliyuncs.com^$important
+@@||login.oray.com^$important
+@@||16ck57.captcha-open.aliyuncs.com^$important
+@@||user-auth.oray.com^$important
+@@||safety-api.oray.com^$important
+@@||shop.battlenet.com.cn^$important
+@@||download.battlenet.com.cn^$important
+@@||cn.version.battlenet.com.cn^$important
+@@||telemetry-in.battlenet.com.cn^$important
+@@||xufnnas.ccwu.cc^$important
+@@||events.telemetry.data.nvidia.cn^$important
+@@||kdzzcs.jsinfo.net^$important
+@@||speedtest6.jsinfo.net^$important
+@@||speedtest4.jsinfo.net^$important
+@@||speedauto.jsinfo.net^$important
+@@||prod.otel.kaizen.nvidia.com^$important
+@@||gd0da3.captcha-open.aliyuncs.com^$important
+@@||aitool-infer-cn.heytapmobi.com^
+@@||i.bot.heytapmobi.com^
+@@||api.toutiaoapi.com^$important
+@@||zlink.toutiao.com^$important
+@@||vod.bytedanceapi.com^$important
+@@||tcy-super-h5.wan-pro.longfor.com^$important
+@@||repo.huaweicloud.com^$important
+
+
+! ============================================================
+! ===== [04] 公共 DoH 拦截 (封堵浏览器/系统自带 DoH) =====
+! ============================================================
+||dns.google^
+||cloudflare-dns.com^
+||dns.quad9.net^
+||doh.opendns.com^
+||dns.mozilla.org^
+||doh.cleanbrowsing.org^
+||dns.nextdns.io^
+||doh.pub^
+||doh.360.cn^
